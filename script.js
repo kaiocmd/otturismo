@@ -27,17 +27,6 @@ function gerarLinkWhatsApp(destino) {
 const pacotes = [
 
   {
-    destino: "Ilha Santo Aleixo",
-    estado: "PE",
-    imagem: "images/novembro.png",
-    duracao: "20/11, 21/11 e 22/11",
-    preco: "R$ 900,00",
-    badge: "20/11",
-    descricao: "Venha viver dias inesquecíveis conhecendo a beleza da Praia dos Carneiros e da encantadora Ilha de Santo Aleixo, com muito conforto, diversão e experiências incríveis!",
-    inclusos: ["3 almoços","🍽️ 2 jantares","☕ 2 cafés da manhã","🏨 Hospedagem","⛵ Passeio de catamarã","🚤 Passeio de lancha","🔥 Luau especial","🎁 Brindes exclusivos","🧭 Guia credenciado acompanhando o grupo","🎟️ Pulseira de identificação","🎉 Sorteios durante a viagem","🛡️ Seguro passageiro"],
-    esgotado: false
-  },
-  {
     destino: "Garanhuns",
     estado: "PE",
     imagem: "images/dezembro.png",

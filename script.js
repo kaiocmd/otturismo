@@ -37,17 +37,6 @@ const pacotes = [
     inclusos: ["Hospedagem inclusa","Café da manhã no primeiro dia","Transporte ida e volta","Visita a vários pontos turísticos","Guia credenciado acompanhando o grupo","Seguro viagem e transporte","Brindes exclusivos","Pulseiras de identificação"],
     esgotado: false
   },
-  {
-    destino: "Vale do Catimbau",
-    estado: "PE",
-    imagem: "images/dezembro2.png",
-    duracao: "05/12 e 06/12",
-    preco: "R$ 660,00",
-    badge: "05/12",
-    descricao: "Prepare-se para viver dias inesquecíveis entre trilhas, paisagens deslumbrantes e cenários de tirar o fôlego no incrível Vale do Catimbau.",
-    inclusos: ["Hospedagem inclusa","As 4 principais refeições inclusas","Transporte ida e volta","Taxas das trilhas inclusas","Guia credenciado acompanhando o grupo","Seguro viagem e transporte","Brindes exclusivos","Pulseiras de identificação","Luau especial","Ponto de hidratação durante a programação"],
-    esgotado: false
-  },
 ];
 
 /* ═══════════════════════════════════════════════════════════

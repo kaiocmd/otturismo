@@ -27,14 +27,102 @@ function gerarLinkWhatsApp(destino) {
 const pacotes = [
 
   {
-    destino: "Garanhuns",
+    destino: "Papangu De Bezerros",
     estado: "PE",
-    imagem: "images/dezembro.png",
-    duracao: "12/12 e 13/12",
-    preco: "R$ 400,00",
-    badge: "12/12",
-    descricao: "Dois dias de pura alegria em Garanhuns: Natal Luz, com hospedagem e visita a vários pontos turísticos.",
-    inclusos: ["Hospedagem inclusa","Café da manhã no primeiro dia","Transporte ida e volta","Visita a vários pontos turísticos","Guia credenciado acompanhando o grupo","Seguro viagem e transporte","Brindes exclusivos","Pulseiras de identificação"],
+    imagem: "images/bezerros.png",
+    duracao: "1 dia",
+    preco: "R$ 150,00",
+    badge: "07/02/2027",
+    descricao: "",
+    inclusos: [""],
+    esgotado: false
+  },
+  {
+    destino: "Ilha de Santo Aleixo",
+    estado: "PE",
+    imagem: "images/santo.png",
+    duracao: "1 dia",
+    preco: "R$ 190,00",
+    badge: "09/02/2027",
+    descricao: "",
+    inclusos: [""],
+    esgotado: false
+  },
+  {
+    destino: "Vale Do Catimbau",
+    estado: "PE",
+    imagem: "images/catimbau.png",
+    duracao: "20/03 e 21/03",
+    preco: "R$ 700,00",
+    badge: "20/03",
+    descricao: "",
+    inclusos: [""],
+    esgotado: false
+  },
+  {
+    destino: "São Benedito Do Sul",
+    estado: "PE",
+    imagem: "images/benedito.png",
+    duracao: "1 dia",
+    preco: "R$ 250,00",
+    badge: "21/04",
+    descricao: "",
+    inclusos: [""],
+    esgotado: false
+  },
+  {
+    destino: "Praia Dos Carneiros",
+    estado: "PE",
+    imagem: "images/carneiros.png",
+    duracao: "1 dia",
+    preco: "R$ 190,00",
+    badge: "25/04",
+    descricao: "",
+    inclusos: [""],
+    esgotado: false
+  },
+  {
+    destino: "Bonito",
+    estado: "PE",
+    imagem: "images/bonito.png",
+    duracao: "22/05 e 23/05",
+    preco: "R$ 370,00",
+    badge: "22/05",
+    descricao: "",
+    inclusos: [""],
+    esgotado: false
+  },
+  {
+    destino: "Vale Do Catimbau",
+    estado: "PE",
+    imagem: "images/Catimbau2.png",
+    duracao: "01/05 e 02/05",
+    preco: "R$ 700,00",
+    badge: "01/05",
+    descricao: "",
+    inclusos: [""],
+    esgotado: false
+  },
+  {
+    destino: "Festival de Garanhuns",
+    estado: "PE",
+    imagem: "images/garanhuns.png",
+    duracao: "24/07 e 25/07",
+    preco: "R$ 450,00",
+    badge: "24/07",
+    descricao: "",
+    inclusos: [""],
+    esgotado: false
+  },
+  {
+    destino: "Salvador",
+    estado: "Ba",
+    imagem: "images/salvador.png",
+    duracao: "3 dia",
+    preco: "R$ 1350,00",
+    badge: "12/11 a 15/11",
+    descricao: "",
+    inclusos: [""],
     esgotado: false
   },
 ];

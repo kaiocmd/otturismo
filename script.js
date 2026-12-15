@@ -23,6 +23,13 @@ function gerarLinkWhatsApp(destino) {
 /* ═══════════════════════════════════════════════════════════
    DADOS DOS PACOTES
    Para adicionar/editar pacotes, mexa apenas neste array.
+
+   Campos de cada pacote:
+   destino, estado, imagem, badge (data no canto da foto),
+   duracao (data + tipo da viagem), saida (horário de saída – opcional),
+   descricao (frase curta – opcional), inclusos (lista ✅ – opcional),
+   naoInclusos (lista ❌ – opcional), preco (à vista),
+   parcelas (ex.: "ou 10x R$ 23,00 no cartão" – opcional), esgotado.
 ═══════════════════════════════════════════════════════════ */
 const pacotes = [
 
@@ -30,33 +37,48 @@ const pacotes = [
     destino: "Papangu De Bezerros",
     estado: "PE",
     imagem: "images/bezerros.png",
-    duracao: "1 dia",
-    preco: "R$ 150,00",
+    duracao: "Domingo de Carnaval",
     badge: "07/02/2027",
-    descricao: "",
-    inclusos: [""],
+    descricao: "1º lote até 03/01/2027.",
+    inclusos: [
+      "Café da manhã em todas as modalidades",
+      "Open Bar – R$ 150 (ou 10x R$ 19): cerveja Budweiser, caipirinha, shot e água + abadá e copo personalizado",
+      "Social – R$ 110 (ou 10x R$ 14): só o café da manhã"
+    ],
+    preco: "R$ 110,00",
     esgotado: false
   },
   {
     destino: "Ilha de Santo Aleixo",
     estado: "PE",
     imagem: "images/santo.png",
-    duracao: "1 dia",
-    preco: "R$ 190,00",
+    duracao: "Bate e volta · Feriado de Carnaval",
+    saida: "Saída às 05h",
     badge: "09/02/2027",
-    descricao: "",
-    inclusos: [""],
+    descricao: "Paraíso natural e praias deslumbrantes. Experiência inesquecível!",
+    inclusos: ["Café da manhã nordestino"],
+    preco: "R$ 190,00",
+    parcelas: "ou 10x R$ 23,00 no cartão",
     esgotado: false
   },
   {
     destino: "Vale Do Catimbau",
     estado: "PE",
     imagem: "images/catimbau.png",
-    duracao: "20/03 e 21/03",
-    preco: "R$ 700,00",
+    duracao: "20 e 21/03 · 2 dias",
+    saida: "Saída às 05h",
     badge: "20/03",
-    descricao: "",
-    inclusos: [""],
+    descricao: "Castelo de Pesqueira + Vale do Catimbau",
+    inclusos: [
+      "Hospedagem",
+      "Almoço do 1º dia, janta e café do 2º dia",
+      "Almoço na Casa do Nativo",
+      "Transporte ida e volta e guia credenciado",
+      "Luau com voz e violão ao vivo ao redor da fogueira",
+      "Sorteios"
+    ],
+    preco: "R$ 700,00",
+    parcelas: "ou 10x R$ 85,00 no cartão",
     esgotado: false
   },
   {
@@ -64,65 +86,100 @@ const pacotes = [
     estado: "PE",
     imagem: "images/benedito.png",
     duracao: "1 dia",
-    preco: "R$ 250,00",
+    saida: "Saída às 05h",
     badge: "21/04",
-    descricao: "",
-    inclusos: [""],
+    descricao: "Cidade das águas e da agroecologia: natureza exuberante, cachoeiras e rios.",
+    inclusos: [],
+    preco: "R$ 250,00",
+    parcelas: "ou 10x R$ 31,00 no cartão",
     esgotado: false
   },
   {
     destino: "Praia Dos Carneiros",
     estado: "PE",
     imagem: "images/carneiros.png",
-    duracao: "1 dia",
-    preco: "R$ 190,00",
+    duracao: "Bate e volta",
+    saida: "Saída às 05h",
     badge: "25/04",
-    descricao: "",
-    inclusos: [""],
+    descricao: "Paraíso natural e praias deslumbrantes. Experiência inesquecível!",
+    inclusos: ["Café da manhã"],
+    preco: "R$ 190,00",
+    parcelas: "ou 10x R$ 23,00 no cartão",
     esgotado: false
   },
   {
     destino: "Bonito",
     estado: "PE",
     imagem: "images/bonito.png",
-    duracao: "22/05 e 23/05",
-    preco: "R$ 370,00",
+    duracao: "22 e 23/05 · 2 dias com acampamento",
+    saida: "Saída às 05h",
     badge: "22/05",
     descricao: "",
-    inclusos: [""],
+    inclusos: [
+      "Café da manhã nordestino",
+      "Taxas das trilhas",
+      "Diária do acampamento",
+      "Guia credenciado",
+      "Sorteios"
+    ],
+    naoInclusos: ["Almoço", "Barraca de acampamento"],
+    preco: "R$ 370,00",
+    parcelas: "ou 10x R$ 45,00 no cartão",
     esgotado: false
   },
   {
     destino: "Vale Do Catimbau",
     estado: "PE",
     imagem: "images/catimbau2.png",
-    duracao: "01/05 e 02/05",
-    preco: "R$ 700,00",
+    duracao: "01 e 02/05 · 2 dias",
+    saida: "Saída às 05h",
     badge: "01/05",
-    descricao: "",
-    inclusos: [""],
+    descricao: "Castelo de Pesqueira + Vale do Catimbau",
+    inclusos: [
+      "Hospedagem",
+      "Almoço do 1º dia, janta e café do 2º dia",
+      "Almoço na Casa do Nativo",
+      "Transporte ida e volta e guia credenciado",
+      "Luau com voz e violão ao vivo ao redor da fogueira",
+      "Sorteios"
+    ],
+    preco: "R$ 700,00",
+    parcelas: "ou 10x R$ 85,00 no cartão",
     esgotado: false
   },
   {
     destino: "Festival de Garanhuns",
     estado: "PE",
     imagem: "images/garanhuns.png",
-    duracao: "24/07 e 25/07",
-    preco: "R$ 450,00",
+    duracao: "24 e 25/07 · 2 dias",
     badge: "24/07",
-    descricao: "",
-    inclusos: [""],
+    descricao: "Atrações: Raça Negra, Alexandre Pires e Thiaguinho.",
+    inclusos: [
+      "Hospedagem",
+      "Café nordestino do 1º dia",
+      "Roteiro de pontos turísticos e translado pela cidade",
+      "Sorteios e muito mais"
+    ],
+    preco: "R$ 450,00",
+    parcelas: "ou 10x R$ 55,00 no cartão",
     esgotado: false
   },
   {
     destino: "Salvador",
-    estado: "Ba",
+    estado: "BA",
     imagem: "images/salvador.png",
-    duracao: "3 dia",
-    preco: "R$ 1350,00",
+    duracao: "12 a 15/11 · 3 dias de viagem",
+    saida: "Saída 12/11 · retorno 15/11",
     badge: "12/11 a 15/11",
-    descricao: "",
-    inclusos: [""],
+    descricao: "História, cultura, cores e alegria te esperam!",
+    inclusos: [
+      "Ônibus poltrona leito na ida e na volta",
+      "Café da manhã",
+      "Pelourinho, Elevador Lacerda, Farol da Barra e Igreja do Senhor do Bonfim",
+      "Tour pelo Centro Histórico"
+    ],
+    preco: "R$ 1.350,00",
+    parcelas: "ou 10x R$ 158,00 no cartão",
     esgotado: false
   },
 ];
@@ -212,6 +269,8 @@ function renderizarPacotes() {
   if (!grid) return;
 
   pacotes.forEach((p, index) => {
+    const itensInclusos = (p.inclusos || []).filter(Boolean);
+    const itensNaoInclusos = (p.naoInclusos || []).filter(Boolean);
     const card = document.createElement("article");
     // Adiciona a classe "sold-out" automaticamente quando p.esgotado === true
     card.className = `package-card reveal${p.esgotado ? " sold-out" : ""}`;
@@ -252,14 +311,16 @@ function renderizarPacotes() {
           <span class="card-info-item">
             <i class="fas fa-calendar-alt"></i> ${p.duracao}
           </span>
+          ${p.saida ? `<span class="card-info-item"><i class="fas fa-clock"></i> ${p.saida}</span>` : ""}
         </div>
 
         ${p.descricao ? `<p class="card-desc">${p.descricao}</p>` : ""}
 
         ${
-          Array.isArray(p.inclusos) && p.inclusos.length
+          itensInclusos.length || itensNaoInclusos.length
             ? `<ul class="card-inclusos">
-                ${p.inclusos.map((item) => `<li>✅ ${item}</li>`).join("")}
+                ${itensInclusos.map((item) => `<li>✅ ${item}</li>`).join("")}
+                ${itensNaoInclusos.map((item) => `<li>❌ ${item}</li>`).join("")}
               </ul>`
             : ""
         }
@@ -268,7 +329,8 @@ function renderizarPacotes() {
           <div>
             <span class="card-from">A partir de</span>
             <div class="card-price">${p.preco}</div>
-            <span class="card-price-sub">por pessoa</span>
+            <span class="card-price-sub">à vista, por pessoa</span>
+            ${p.parcelas ? `<span class="card-parcelas">${p.parcelas}</span>` : ""}
           </div>
         </div>
 

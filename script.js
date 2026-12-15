@@ -95,7 +95,7 @@ const pacotes = [
   {
     destino: "Vale Do Catimbau",
     estado: "PE",
-    imagem: "images/Catimbau2.png",
+    imagem: "images/catimbau2.png",
     duracao: "01/05 e 02/05",
     preco: "R$ 700,00",
     badge: "01/05",

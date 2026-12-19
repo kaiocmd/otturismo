@@ -559,6 +559,94 @@ function initEventoCarrossel() {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   AVALIAÇÕES DO GOOGLE
+═══════════════════════════════════════════════════════════ */
+
+// Link para o cliente DEIXAR uma avaliação (abre o formulário do Google)
+const GOOGLE_AVALIAR_URL = "https://g.page/r/CT0Lt054F_UWEAE/review";
+
+// Link para VER as avaliações (perfil da Otturismo no Google)
+const GOOGLE_PERFIL_URL = "https://g.page/r/CT0Lt054F_UWEAE";
+
+// Opcional: nota e total mostrados no cartão. Deixe "" para não mostrar.
+// Ex.: GOOGLE_NOTA = "4,9" e GOOGLE_TOTAL = "87"
+const GOOGLE_NOTA = "";
+const GOOGLE_TOTAL = "";
+
+// Opcional: avaliações copiadas do Google (só avaliações reais!). Formato:
+//   { nome: "Maria Silva", nota: 5, texto: "Viagem incrível!", quando: "há 2 meses" }
+// Enquanto a lista estiver vazia, aparece só o cartão com os botões.
+const avaliacoesGoogle = [];
+
+function escaparHtml(texto) {
+  return String(texto ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function estrelasHtml(nota) {
+  const n = Math.max(0, Math.min(5, Math.round(Number(String(nota).replace(",", ".")) || 0)));
+  return Array.from({ length: 5 }, (_, i) => `<i class="fas fa-star${i < n ? "" : " off"}" aria-hidden="true"></i>`).join("");
+}
+
+function initAvaliacoesGoogle() {
+  if (document.getElementById("avaliacoes")) return; // já existe no HTML
+  const alvo = document.getElementById("faq") || document.getElementById("contato");
+  if (!alvo) return;
+
+  const resumo = GOOGLE_NOTA
+    ? `<div class="avaliacoes-resumo" aria-label="Nota ${escaparHtml(GOOGLE_NOTA)} no Google">
+         <strong>${escaparHtml(GOOGLE_NOTA)}</strong>
+         <span class="avaliacoes-estrelas">${estrelasHtml(GOOGLE_NOTA)}</span>
+         ${GOOGLE_TOTAL ? `<span>${escaparHtml(GOOGLE_TOTAL)} avaliações</span>` : ""}
+       </div>`
+    : "";
+
+  const cartoes = avaliacoesGoogle
+    .map(
+      (a) => `
+      <article class="avaliacao-card">
+        ${a.nota ? `<div class="avaliacoes-estrelas">${estrelasHtml(a.nota)}</div>` : ""}
+        <p>“${escaparHtml(a.texto)}”</p>
+        <footer>
+          <strong>${escaparHtml(a.nome)}</strong>
+          ${a.quando ? `<span>${escaparHtml(a.quando)}</span>` : ""}
+          <i class="fab fa-google" aria-label="Google"></i>
+        </footer>
+      </article>`
+    )
+    .join("");
+
+  const secao = document.createElement("section");
+  secao.className = "avaliacoes";
+  secao.id = "avaliacoes";
+  secao.innerHTML = `
+    <div class="avaliacoes-inner">
+      <div class="section-header">
+        <span class="section-tag">✦ Avaliações</span>
+        <h2 class="section-title">Já viajou com a <span class="highlight">Otturismo</span>?</h2>
+        <p class="section-sub">Veja o que nossos clientes dizem no Google ⭐</p>
+      </div>
+
+      <div class="avaliacoes-card">
+        <div class="avaliacoes-google"><i class="fab fa-google" aria-hidden="true"></i> Avaliações no Google</div>
+        ${resumo}
+        <p class="avaliacoes-texto">Sua opinião ajuda outras pessoas a viajarem com a gente. Conte como foi a sua experiência!</p>
+        <div class="avaliacoes-botoes">
+          <a class="btn-whatsapp-main" href="${GOOGLE_PERFIL_URL}" target="_blank" rel="noopener">
+            <i class="fab fa-google"></i> Ver avaliações no Google
+          </a>
+          <a class="btn-outline-hero" href="${GOOGLE_AVALIAR_URL}" target="_blank" rel="noopener">
+            <i class="fas fa-star"></i> Avaliar a Otturismo
+          </a>
+        </div>
+      </div>
+
+      ${cartoes ? `<div class="avaliacoes-lista">${cartoes}</div>` : ""}
+    </div>`;
+
+  alvo.parentNode.insertBefore(secao, alvo);
+}
+
+/* ═══════════════════════════════════════════════════════════
    INICIALIZAÇÃO
 ═══════════════════════════════════════════════════════════ */
 document.addEventListener("DOMContentLoaded", () => {
@@ -570,6 +658,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFloatButton();
   initAboutGallery();
   initEventoCarrossel();
+  initAvaliacoesGoogle();
 
   console.log("🏖️ Otturismo – Site carregado com sucesso!");
   console.log(`📱 WhatsApp configurado: +${WHATSAPP_NUMBER}`);
